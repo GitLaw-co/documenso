@@ -23,6 +23,7 @@ These files do not exist upstream. Upstream-sync never touches them.
 - `packages/trpc/server/open-api-public.ts` — filters `/admin/*` paths out of the public OpenAPI spec.
 - `packages/lib/server-only/organisation/get-organisation-with-owner-for-admin-token.ts`
 - `packages/lib/server-only/team/create-team-for-platform.ts`
+- `packages/lib/utils/document-time-zone.ts` + `.test.ts`: v1 document create accepts any IANA time zone luxon resolves, not only `@vvo/tzdb` names.
 
 ### Modified upstream files
 
@@ -45,6 +46,7 @@ Ordered by conflict-resolution risk during upstream sync.
 | File | Our change | Conflict red flag |
 | --- | --- | --- |
 | `packages/trpc/server/trpc.ts` | Appended `adminTokenMiddleware` + `adminTokenProcedure` at end of file | Upstream edits the import block or inserts its own new middleware at the end |
+| `packages/api/v1/implementation.ts` | `createDocument` validates `meta.timezone` with fork-only `resolveDocumentTimeZone` instead of `TIME_ZONES`, so legacy names such as `Asia/Calcutta` are accepted | Upstream reworks the v1 create-document time zone check |
 | `apps/remix/server/router.ts` | Added `bypassForPathPrefixes` helper, `/api/v2/admin/*` mount, imports `openApiDocument` from `open-api-public.ts` instead of `open-api.ts` | Upstream reshuffles the rate-limit mounting order or changes how openApiDocument is consumed |
 
 All other team, webhook, api-token, and open-api upstream helpers are **byte-for-byte identical to upstream**. We intentionally avoid modifying them so upstream-sync PRs that touch those files cannot conflict with our fork.
