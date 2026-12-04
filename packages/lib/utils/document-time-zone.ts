@@ -8,5 +8,5 @@ export const resolveDocumentTimeZone = (timeZone?: string) => {
     return DEFAULT_DOCUMENT_TIME_ZONE;
   }
 
-  return IANAZone.isValidZone(timeZone) ? timeZone : null;
+  return IANAZone.isValidZone(timeZone) ? timeZone : undefined;
 };

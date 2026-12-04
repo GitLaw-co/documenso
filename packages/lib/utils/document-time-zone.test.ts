@@ -66,7 +66,14 @@ describe('resolveDocumentTimeZone', () => {
     expect(stamp(SUMMER, 'Asia/Calcutta')).toBe('2026-07-15 05:30 PM');
   });
 
-  it.each(['Not/A_Zone', 'Asia/Calcuta', 'Europe/Kyiv2', 'garbage'])('rejects %s', (timeZone) => {
-    expect(resolveDocumentTimeZone(timeZone)).toBeNull();
+  it.each([
+    'Not/A_Zone',
+    'Asia/Calcuta',
+    'Europe/Kyiv2',
+    'garbage',
+    ' ',
+    'Asia/Calcutta ',
+  ])('rejects "%s"', (timeZone) => {
+    expect(resolveDocumentTimeZone(timeZone)).toBeUndefined();
   });
 });

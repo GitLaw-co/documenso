@@ -23,7 +23,7 @@ These files do not exist upstream. Upstream-sync never touches them.
 - `packages/trpc/server/open-api-public.ts` — filters `/admin/*` paths out of the public OpenAPI spec.
 - `packages/lib/server-only/organisation/get-organisation-with-owner-for-admin-token.ts`
 - `packages/lib/server-only/team/create-team-for-platform.ts`
-- `packages/lib/utils/document-time-zone.ts` + `.test.ts` — v1 document create accepts any IANA time zone luxon resolves, not only `@vvo/tzdb` names.
+- `packages/lib/utils/document-time-zone.ts` + `.test.ts`: v1 document create accepts any IANA time zone luxon resolves, not only `@vvo/tzdb` names.
 
 ### Modified upstream files
 
