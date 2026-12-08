@@ -23,9 +23,10 @@ export const DocumentSigningOrganisationLogo = ({
     const image = imageRef.current;
 
     if (image?.complete) {
+      // Some browsers reject decode() for SVG; a non-zero width still means it loaded.
       image.decode().then(
         () => setStatus('loaded'),
-        () => setStatus('failed'),
+        () => setStatus(image.naturalWidth > 0 ? 'loaded' : 'failed'),
       );
     }
   }, []);

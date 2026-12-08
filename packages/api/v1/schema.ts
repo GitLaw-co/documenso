@@ -123,7 +123,9 @@ export const ZSuccessfulRejectDocumentResponseSchema = z.object({
   message: z.string(),
 });
 
-export type TSuccessfulRejectDocumentResponseSchema = z.infer<typeof ZSuccessfulRejectDocumentResponseSchema>;
+export type TSuccessfulRejectDocumentResponseSchema = z.infer<
+  typeof ZSuccessfulRejectDocumentResponseSchema
+>;
 
 export const ZUploadDocumentSuccessfulSchema = z.object({
   url: z.string(),
@@ -196,7 +198,8 @@ export const ZCreateDocumentMutationSchema = z.object({
         .refine((url) => /^https?:\/\//i.test(url))
         .optional()
         // A logo is decoration: an unusable URL is dropped rather than failing the document.
-        .catch(undefined),
+        .catch(undefined)
+        .openapi({ type: 'string', format: 'uri' }),
     })
     .partial()
     .optional()

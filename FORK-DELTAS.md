@@ -42,7 +42,6 @@ Ordered by conflict-resolution risk during upstream sync.
 | `packages/lib/utils/logger.ts` | Added pino `redact` config covering `Authorization` header paths | Upstream replaces pino or introduces its own redact config |
 | `.github/workflows/ci.yml` | Added `dev` to `pull_request.branches` with `paths:` filter | Upstream overhauls CI triggers |
 | `packages/trpc/server/admin-router/router.ts` | Registered 6 new procedures under existing namespaces plus two new (`apiToken`, `webhook`) | Upstream restructures the admin router shape |
-| `apps/remix/app/components/general/document-signing/document-signing-page-view-v1.tsx` | Shows `documentMeta.externalOrganisationLogoUrl` (set by back-law) above the title instead of the team branding logo | Upstream restyles or moves the branding logo block |
 
 #### Medium risk — edits inside actively-maintained files
 
@@ -52,6 +51,7 @@ Ordered by conflict-resolution risk during upstream sync.
 | `packages/api/v1/schema.ts`, `packages/api/v1/implementation.ts`, `packages/prisma/schema.prisma`, `packages/lib/utils/document.ts` (`extractDerivedDocumentMeta`) | `meta.externalOrganisationName` and `meta.externalOrganisationLogoUrl` (http or https) are stored on `DocumentMeta`, next to `externalOwnerName/Email` | Upstream reshapes the v1 `meta` schema or `DocumentMeta` |
 | `packages/api/v1/implementation.ts` | `createDocument` validates `meta.timezone` with fork-only `resolveDocumentTimeZone` instead of `TIME_ZONES`, so legacy names such as `Asia/Calcutta` are accepted | Upstream reworks the v1 create-document time zone check |
 | `apps/remix/server/router.ts` | Added `bypassForPathPrefixes` helper, `/api/v2/admin/*` mount, imports `openApiDocument` from `open-api-public.ts` instead of `open-api.ts` | Upstream reshuffles the rate-limit mounting order or changes how openApiDocument is consumed |
+| `apps/remix/app/components/general/document-signing/document-signing-page-view-v1.tsx` | Shows `documentMeta.externalOrganisationLogoUrl` (set by back-law) above the title; the upstream team branding `<img>` block is wrapped in a ternary | Upstream restyles or moves the branding logo block |
 
 All other team, webhook, api-token, and open-api upstream helpers are **byte-for-byte identical to upstream**. We intentionally avoid modifying them so upstream-sync PRs that touch those files cannot conflict with our fork.
 
