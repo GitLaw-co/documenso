@@ -30,11 +30,7 @@ export type GitlawSavedSignatureProviderProps = {
   children: React.ReactNode;
 };
 
-/**
- * Offers a signed-in GitLaw signer the signature they saved, and saves the one they sign with when they ask.
- *
- * Every failure leaves the signing page as it is without this.
- */
+/** Every failure here leaves the signing page as it is without a saved signature. */
 export const GitlawSavedSignatureProvider = ({
   token,
   redirectUrl,
@@ -127,7 +123,6 @@ export const GitlawSavedSignatureProvider = ({
   );
 };
 
-/** Resolves once the signature is saved, or at once when there is nothing to save. */
 export const useSaveGitlawSignatureIfChosen = () => {
   const context = useContext(GitlawSavedSignatureContext);
 

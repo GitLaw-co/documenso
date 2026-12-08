@@ -27,12 +27,7 @@ type GetGitlawSavedSignatureUrlOptions = {
   pageUrl: string;
 };
 
-/**
- * Where the GitLaw app that sent this document keeps the signer's saved signature, or null.
- *
- * GitLaw's session cookie only travels to its own site, so an app on another site can never
- * know the signer and is not asked.
- */
+/** Null for an app on another site: GitLaw's session cookie never reaches it, so it cannot know the signer. */
 export const getGitlawSavedSignatureUrl = ({ redirectUrl, token, pageUrl }: GetGitlawSavedSignatureUrlOptions) => {
   const app = redirectUrl ? parseUrl(redirectUrl) : null;
   const page = parseUrl(pageUrl);
