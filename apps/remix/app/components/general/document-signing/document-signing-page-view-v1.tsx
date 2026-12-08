@@ -152,6 +152,7 @@ export const DocumentSigningPageViewV1 = ({
       <div className="mx-auto w-full max-w-screen-xl sm:px-6">
         {organisationLogoUrl ? (
           <DocumentSigningOrganisationLogo
+            key={organisationLogoUrl}
             logoUrl={organisationLogoUrl}
             organisationName={documentMeta?.externalOrganisationName}
           />

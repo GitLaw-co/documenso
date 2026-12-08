@@ -1,3 +1,4 @@
+import { cn } from '@documenso/ui/lib/utils';
 import { useEffect, useRef, useState } from 'react';
 
 export type DocumentSigningOrganisationLogoProps = {
@@ -7,36 +8,47 @@ export type DocumentSigningOrganisationLogoProps = {
 
 /**
  * The sending organisation's logo, drawn whole on a white card: fitted within 160x40,
- * never cropped or stretched. Hidden when the image cannot be loaded.
+ * never cropped or stretched. The card stays hidden until the image has loaded, so a
+ * slow or broken logo leaves the page as it is without one.
  */
 export const DocumentSigningOrganisationLogo = ({
   logoUrl,
   organisationName,
 }: DocumentSigningOrganisationLogoProps) => {
   const imageRef = useRef<HTMLImageElement>(null);
-  const [hasFailed, setHasFailed] = useState(false);
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>('loading');
 
-  // An image that failed before hydration never fires onError in React.
+  // An image that settled before hydration fires no load or error event in React.
   useEffect(() => {
     const image = imageRef.current;
 
-    if (image?.complete && image.naturalWidth === 0) {
-      setHasFailed(true);
+    if (image?.complete) {
+      image.decode().then(
+        () => setStatus('loaded'),
+        () => setStatus('failed'),
+      );
     }
-  }, [logoUrl]);
+  }, []);
 
-  if (hasFailed) {
+  if (status === 'failed') {
     return null;
   }
 
   return (
-    <div className="mb-4 inline-flex rounded-xl bg-white px-3 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.04)] md:mb-2">
+    <div
+      className={cn(
+        'mb-4 rounded-xl bg-white px-3 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.04)] md:mb-2',
+        status === 'loaded' ? 'inline-flex' : 'hidden',
+      )}
+    >
       <img
         ref={imageRef}
         src={logoUrl}
         alt={organisationName ?? ''}
+        referrerPolicy="no-referrer"
         className="block h-auto max-h-10 w-auto max-w-40"
-        onError={() => setHasFailed(true)}
+        onLoad={() => setStatus('loaded')}
+        onError={() => setStatus('failed')}
       />
     </div>
   );
