@@ -452,6 +452,8 @@ export const ApiContractV1Implementation = tsr.router(ApiContractV1, {
           // External owner info for audit trail display (e.g., GitLaw user instead of API account)
           externalOwnerName: body.meta.externalOwnerName,
           externalOwnerEmail: body.meta.externalOwnerEmail,
+          externalOrganisationName: body.meta.externalOrganisationName,
+          externalOrganisationLogoUrl: body.meta.externalOrganisationLogoUrl,
         },
         requestMetadata: metadata,
       });

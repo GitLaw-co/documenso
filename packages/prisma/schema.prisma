@@ -597,6 +597,10 @@ model DocumentMeta {
   externalOwnerName  String?
   externalOwnerEmail String?
 
+  // Organisation the external owner sent the document for, shown on the signing page
+  externalOrganisationName    String?
+  externalOrganisationLogoUrl String?
+
   envelopeExpirationPeriod Json? /// [EnvelopeExpirationPeriod] @zod.custom.use(ZEnvelopeExpirationPeriodSchema)
 
   reminderSettings Json? /// [EnvelopeReminderSettings] @zod.custom.use(ZEnvelopeReminderSettingsSchema)

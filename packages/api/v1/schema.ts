@@ -191,6 +191,12 @@ export const ZCreateDocumentMutationSchema = z.object({
       // External owner info for audit trail display (e.g., GitLaw user instead of API account)
       externalOwnerName: z.string().optional(),
       externalOwnerEmail: z.string().optional(),
+      externalOrganisationName: z.string().optional(),
+      externalOrganisationLogoUrl: z
+        .string()
+        .url()
+        .refine((url) => /^https?:\/\//i.test(url), 'Logo URL must use http or https')
+        .optional(),
     })
     .partial()
     .optional()
