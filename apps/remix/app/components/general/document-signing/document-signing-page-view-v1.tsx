@@ -48,6 +48,7 @@ import PDFViewerLazy from '~/components/general/pdf-viewer/pdf-viewer-lazy';
 import { useRequiredDocumentSigningAuthContext } from './document-signing-auth-provider';
 import { DocumentSigningCompleteDialog } from './document-signing-complete-dialog';
 import { DocumentSigningRecipientProvider } from './document-signing-recipient-provider';
+import { useSaveGitlawSignatureIfChosen } from './gitlaw-saved-signature';
 
 type DocumentSigningBranding = {
   brandingEnabled: boolean;
@@ -102,6 +103,8 @@ export const DocumentSigningPageViewV1 = ({
   // Keep the loading state going if successful since the redirect may take some time.
   const isSubmitting = isPending || isSuccess;
 
+  const saveGitlawSignatureIfChosen = useSaveGitlawSignatureIfChosen();
+
   const fieldsRequiringValidation = useMemo(() => fields.filter(isFieldUnsignedAndRequired), [fields]);
 
   const fieldsValidated = () => {
@@ -122,6 +125,7 @@ export const DocumentSigningPageViewV1 = ({
     };
 
     await completeDocumentWithToken(payload);
+    await saveGitlawSignatureIfChosen();
 
     if (documentMeta?.redirectUrl) {
       window.location.href = `${documentMeta.redirectUrl}?token=${encodeURIComponent(recipient.token)}`;

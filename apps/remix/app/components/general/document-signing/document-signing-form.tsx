@@ -25,6 +25,7 @@ import { getSigningCompletionErrorMessage } from '~/utils/toast-error-messages';
 import { AssistantConfirmationDialog, type NextSigner } from '../../dialogs/assistant-confirmation-dialog';
 import { DocumentSigningCompleteDialog } from './document-signing-complete-dialog';
 import { useRequiredDocumentSigningContext } from './document-signing-provider';
+import { GitlawSaveSignatureCheckbox } from './gitlaw-saved-signature';
 
 export type DocumentSigningFormProps = {
   document: DocumentAndSender;
@@ -267,6 +268,8 @@ export const DocumentSigningForm = ({
                         uploadSignatureEnabled={document.documentMeta?.uploadSignatureEnabled}
                         drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}
                       />
+
+                      <GitlawSaveSignatureCheckbox />
                     </div>
                   )}
                 </div>

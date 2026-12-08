@@ -40,6 +40,10 @@ import { DocumentSigningAttachmentsPopover } from '../general/document-signing/d
 import { useRequiredDocumentSigningContext } from '../general/document-signing/document-signing-provider';
 import { DocumentSigningRecipientProvider } from '../general/document-signing/document-signing-recipient-provider';
 import { DocumentSigningRejectDialog } from '../general/document-signing/document-signing-reject-dialog';
+import {
+  GitlawSaveSignatureCheckbox,
+  useSaveGitlawSignatureIfChosen,
+} from '../general/document-signing/gitlaw-saved-signature';
 import { EmbedClientLoading } from './embed-client-loading';
 import { EmbedDocumentCompleted } from './embed-document-completed';
 import { EmbedDocumentFields } from './embed-document-fields';
@@ -124,6 +128,8 @@ export const EmbedSignDocumentV1ClientPage = ({
   const { mutateAsync: completeDocumentWithToken, isPending: isSubmitting } =
     trpc.recipient.completeDocumentWithToken.useMutation();
 
+  const saveGitlawSignatureIfChosen = useSaveGitlawSignatureIfChosen();
+
   const fieldsRequiringValidation = useMemo(() => fields.filter(isFieldUnsignedAndRequired), [fields]);
 
   const hasSignatureField = fields.some((field) => isSignatureFieldType(field.type));
@@ -173,6 +179,8 @@ export const EmbedSignDocumentV1ClientPage = ({
 
         return;
       }
+
+      await saveGitlawSignatureIfChosen();
 
       if (window.parent) {
         window.parent.postMessage(
@@ -561,6 +569,8 @@ export const EmbedSignDocumentV1ClientPage = ({
                             uploadSignatureEnabled={metadata?.uploadSignatureEnabled}
                             drawSignatureEnabled={metadata?.drawSignatureEnabled}
                           />
+
+                          <GitlawSaveSignatureCheckbox />
                         </div>
                       )}
                     </>
