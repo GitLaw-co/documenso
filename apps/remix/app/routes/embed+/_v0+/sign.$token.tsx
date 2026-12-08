@@ -26,11 +26,11 @@ import { RecipientRole, SigningStatus } from '@prisma/client';
 import { data } from 'react-router';
 import { match } from 'ts-pattern';
 
-import { EmbedSignDocumentV1ClientPage } from '~/components/embed/embed-document-signing-page-v1';
 import { EmbedSignDocumentV2ClientPage } from '~/components/embed/embed-document-signing-page-v2';
 import { DocumentSigningAuthProvider } from '~/components/general/document-signing/document-signing-auth-provider';
 import { DocumentSigningProvider } from '~/components/general/document-signing/document-signing-provider';
 import { EnvelopeSigningProvider } from '~/components/general/document-signing/envelope-signing-provider';
+import { GitlawEmbedSignDocumentV1ClientPage } from '~/components/general/document-signing/gitlaw-signing-pages';
 import { superLoaderJson, useSuperLoaderData } from '~/utils/super-json-loader';
 
 import { getOptionalLoaderContext } from '../../../../server/utils/get-loader-session';
@@ -476,7 +476,7 @@ const EmbedSignDocumentPageV1 = ({ data }: { data: Awaited<ReturnType<typeof han
       drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}
     >
       <DocumentSigningAuthProvider documentAuthOptions={document.authOptions} recipient={recipient} user={user}>
-        <EmbedSignDocumentV1ClientPage
+        <GitlawEmbedSignDocumentV1ClientPage
           token={token}
           documentId={document.id}
           envelopeId={document.envelopeId}
