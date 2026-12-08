@@ -18,18 +18,19 @@ export const DocumentSigningOrganisationLogo = ({
   const imageRef = useRef<HTMLImageElement>(null);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>('loading');
 
-  // An image that settled before hydration fires no load or error event in React.
+  // An image that settled before hydration fires no load or error event in React,
+  // so ask the browser again with a fresh image (served from its cache).
   useEffect(() => {
-    const image = imageRef.current;
-
-    if (image?.complete) {
-      // Some browsers reject decode() for SVG; a non-zero width still means it loaded.
-      image.decode().then(
-        () => setStatus('loaded'),
-        () => setStatus(image.naturalWidth > 0 ? 'loaded' : 'failed'),
-      );
+    if (!imageRef.current?.complete) {
+      return;
     }
-  }, []);
+
+    const probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = () => setStatus('loaded');
+    probe.onerror = () => setStatus('failed');
+    probe.src = logoUrl;
+  }, [logoUrl]);
 
   if (status === 'failed') {
     return null;
@@ -47,7 +48,7 @@ export const DocumentSigningOrganisationLogo = ({
         src={logoUrl}
         alt={organisationName ?? ''}
         referrerPolicy="no-referrer"
-        className="block h-auto max-h-10 w-auto max-w-40"
+        className="block h-auto max-h-10 w-auto max-w-40 object-contain"
         onLoad={() => setStatus('loaded')}
         onError={() => setStatus('failed')}
       />
