@@ -9,7 +9,8 @@ export type DocumentSigningOrganisationLogoProps = {
 
 /**
  * The sending organisation's logo, drawn whole, never cropped or stretched: a wide logo
- * on a padded white card, fitted within 160x40; a square one filling a 40px white tile.
+ * on a rounded, padded white card, fitted within 160x40; a square one filling a plain
+ * 40px white square with sharp corners, so the logo itself is never rounded.
  * The card stays hidden until the image has loaded, so a slow or broken logo leaves the
  * page as it is without one, and the card never changes shape after it appears.
  */
@@ -47,8 +48,8 @@ export const DocumentSigningOrganisationLogo = ({
   return (
     <div
       className={cn(
-        'mb-4 overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] md:mb-2',
-        isSquare ? 'h-10 w-10' : 'px-3 py-2',
+        'mb-4 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] md:mb-2',
+        isSquare ? 'h-10 w-10 rounded-none' : 'rounded-xl px-3 py-2',
         status === 'loaded' ? 'inline-flex' : 'hidden',
       )}
     >
