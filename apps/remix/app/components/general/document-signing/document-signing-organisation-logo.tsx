@@ -1,3 +1,4 @@
+import { isSquareLogo } from '@documenso/lib/utils/organisation-logo';
 import { cn } from '@documenso/ui/lib/utils';
 import { useEffect, useRef, useState } from 'react';
 
@@ -7,9 +8,10 @@ export type DocumentSigningOrganisationLogoProps = {
 };
 
 /**
- * The sending organisation's logo, drawn whole on a white card: fitted within 160x40,
- * never cropped or stretched. The card stays hidden until the image has loaded, so a
- * slow or broken logo leaves the page as it is without one.
+ * The sending organisation's logo, drawn whole, never cropped or stretched: a wide logo
+ * on a padded white card, fitted within 160x40; a square one filling a 40px white tile.
+ * The card stays hidden until the image has loaded, so a slow or broken logo leaves the
+ * page as it is without one, and the card never changes shape after it appears.
  */
 export const DocumentSigningOrganisationLogo = ({
   logoUrl,
@@ -17,6 +19,12 @@ export const DocumentSigningOrganisationLogo = ({
 }: DocumentSigningOrganisationLogoProps) => {
   const imageRef = useRef<HTMLImageElement>(null);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>('loading');
+  const [isSquare, setIsSquare] = useState(false);
+
+  const onLoaded = (image: HTMLImageElement) => {
+    setIsSquare(isSquareLogo(image.naturalWidth, image.naturalHeight));
+    setStatus('loaded');
+  };
 
   // An image that settled before hydration fires no load or error event in React,
   // so ask the browser again with a fresh image (served from its cache).
@@ -27,7 +35,7 @@ export const DocumentSigningOrganisationLogo = ({
 
     const probe = new Image();
     probe.referrerPolicy = 'no-referrer';
-    probe.onload = () => setStatus('loaded');
+    probe.onload = () => onLoaded(probe);
     probe.onerror = () => setStatus('failed');
     probe.src = logoUrl;
   }, [logoUrl]);
@@ -39,7 +47,8 @@ export const DocumentSigningOrganisationLogo = ({
   return (
     <div
       className={cn(
-        'mb-4 rounded-xl bg-white px-3 py-2 shadow-[0_1px_2px_rgba(16,24,40,0.04)] md:mb-2',
+        'mb-4 overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] md:mb-2',
+        isSquare ? 'h-10 w-10' : 'px-3 py-2',
         status === 'loaded' ? 'inline-flex' : 'hidden',
       )}
     >
@@ -48,8 +57,8 @@ export const DocumentSigningOrganisationLogo = ({
         src={logoUrl}
         alt={organisationName ?? ''}
         referrerPolicy="no-referrer"
-        className="block h-auto max-h-10 w-auto max-w-40 object-contain"
-        onLoad={() => setStatus('loaded')}
+        className={cn('block object-contain', isSquare ? 'h-full w-full' : 'h-auto max-h-10 w-auto max-w-40')}
+        onLoad={(event) => onLoaded(event.currentTarget)}
         onError={() => setStatus('failed')}
       />
     </div>

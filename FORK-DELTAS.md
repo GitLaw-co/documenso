@@ -24,7 +24,8 @@ These files do not exist upstream. Upstream-sync never touches them.
 - `packages/lib/server-only/organisation/get-organisation-with-owner-for-admin-token.ts`
 - `packages/lib/server-only/team/create-team-for-platform.ts`
 - `packages/lib/utils/document-time-zone.ts` + `.test.ts`: v1 document create accepts any IANA time zone luxon resolves, not only `@vvo/tzdb` names.
-- `apps/remix/app/components/general/document-signing/document-signing-organisation-logo.tsx`: the sending organisation's logo on a white card on the V1 signing page.
+- `apps/remix/app/components/general/document-signing/document-signing-organisation-logo.tsx`: the sending organisation's logo on the V1 signing page: a white card for a wide logo, a 40px white tile for a square one.
+- `packages/lib/utils/organisation-logo.ts` + `.test.ts`: when a logo counts as square (ratio below 1.5:1).
 - `packages/prisma/migrations/20261208120000_add_external_organisation_fields/`: `DocumentMeta.externalOrganisationName` and `externalOrganisationLogoUrl`.
 - `packages/lib/utils/gitlaw-saved-signature.ts` + `.test.ts`: finds the GitLaw app that sent a document, from `documentMeta.redirectUrl`, and only on the signing page's own site.
 - `apps/remix/app/components/general/document-signing/gitlaw-saved-signature.tsx`: asks that GitLaw app for the signer's saved signature, prefills it, and saves the one used when the signer ticks "Save this signature for next time".
