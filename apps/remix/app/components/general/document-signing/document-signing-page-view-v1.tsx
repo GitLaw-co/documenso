@@ -39,6 +39,7 @@ import { DocumentSigningForm } from '~/components/general/document-signing/docum
 import { DocumentSigningInitialsField } from '~/components/general/document-signing/document-signing-initials-field';
 import { DocumentSigningNameField } from '~/components/general/document-signing/document-signing-name-field';
 import { DocumentSigningNumberField } from '~/components/general/document-signing/document-signing-number-field';
+import { DocumentSigningOrganisationLogo } from '~/components/general/document-signing/document-signing-organisation-logo';
 import { DocumentSigningRadioField } from '~/components/general/document-signing/document-signing-radio-field';
 import { DocumentSigningRejectDialog } from '~/components/general/document-signing/document-signing-reject-dialog';
 import { DocumentSigningSignatureField } from '~/components/general/document-signing/document-signing-signature-field';
@@ -148,15 +149,25 @@ export const DocumentSigningPageViewV1 = ({
 
   const hasCustomBrandingLogo = branding.brandingEnabled && Boolean(branding.brandingLogo);
 
+  const organisationLogoUrl = documentMeta?.externalOrganisationLogoUrl;
+
   return (
     <DocumentSigningRecipientProvider recipient={recipient} targetSigner={targetSigner}>
       <div className="mx-auto w-full max-w-screen-xl sm:px-6">
-        {hasCustomBrandingLogo && (
-          <img
-            src={`/api/branding/logo/team/${document.teamId}`}
-            alt={`${document.team.name}'s Logo`}
-            className="mb-4 h-12 w-12 md:mb-2"
+        {organisationLogoUrl ? (
+          <DocumentSigningOrganisationLogo
+            key={organisationLogoUrl}
+            logoUrl={organisationLogoUrl}
+            organisationName={documentMeta?.externalOrganisationName}
           />
+        ) : (
+          hasCustomBrandingLogo && (
+            <img
+              src={`/api/branding/logo/team/${document.teamId}`}
+              alt={`${document.team.name}'s Logo`}
+              className="mb-4 h-12 w-12 md:mb-2"
+            />
+          )
         )}
         <h1
           className="block max-w-[20rem] truncate font-semibold text-2xl sm:mt-4 md:max-w-[30rem] md:text-3xl"
