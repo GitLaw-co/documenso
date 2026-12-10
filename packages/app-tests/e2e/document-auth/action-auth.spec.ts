@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
 import { FieldType } from '@prisma/client';
 
 import { apiSignin, apiSignout } from '../fixtures/authentication';
+import { insertFieldUnlessFilled } from '../fixtures/gitlaw-signing';
 import { signSignaturePad } from '../fixtures/signature';
 
 test.describe.configure({ mode: 'parallel', timeout: 60000 });
@@ -33,7 +34,7 @@ test('[DOCUMENT_AUTH]: should allow signing when no auth setup', async ({ page }
     await signSignaturePad(page);
 
     for (const field of fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       if (field.type === FieldType.TEXT) {
         await page.locator('#custom-text').fill('TEXT');
@@ -84,7 +85,7 @@ test('[DOCUMENT_AUTH]: should allow signing with valid global auth', async ({ pa
   await signSignaturePad(page);
 
   for (const field of fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.TEXT) {
       await page.locator('#custom-text').fill('TEXT');
@@ -235,7 +236,7 @@ test('[DOCUMENT_AUTH]: should allow field signing when required for recipient au
     }
 
     for (const field of fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       if (field.type === FieldType.TEXT) {
         await page.locator('#custom-text').fill('TEXT');
@@ -334,7 +335,7 @@ test('[DOCUMENT_AUTH]: should allow field signing when required for recipient an
     }
 
     for (const field of fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       if (field.type === FieldType.TEXT) {
         await page.locator('#custom-text').fill('TEXT');
