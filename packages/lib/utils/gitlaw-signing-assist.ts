@@ -8,10 +8,7 @@ import { sortFieldsByPosition } from './fields';
 
 type DateMeta = { timezone?: string | null; dateFormat?: string | null };
 
-/**
- * Shows the recipient's empty date fields as filled with the current time.
- * The server stamps the real value when the recipient completes the document.
- */
+/** Display only: the server stamps the real date when the recipient completes the document. */
 export const prefillGitlawDateFields = <T extends Field>(
   fields: T[],
   recipientId: number,
