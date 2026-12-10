@@ -10,7 +10,7 @@ import {
   SendStatus,
   SigningStatus,
 } from '@prisma/client';
-
+import { insertFieldUnlessFilled } from '../fixtures/gitlaw-signing';
 import { signDirectSignaturePad, signSignaturePad } from '../fixtures/signature';
 
 test('[NEXT_RECIPIENT_DICTATION]: should allow updating next recipient when dictation is enabled', async ({ page }) => {
@@ -52,7 +52,7 @@ test('[NEXT_RECIPIENT_DICTATION]: should allow updating next recipient when dict
 
   // Fill in all fields
   for (const field of fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.TEXT) {
       await page.locator('#custom-text').fill('TEXT');
@@ -142,7 +142,7 @@ test('[NEXT_RECIPIENT_DICTATION]: should not show dictation UI when disabled', a
 
   // Fill in all fields
   for (const field of fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.TEXT) {
       await page.locator('#custom-text').fill('TEXT');
@@ -227,7 +227,7 @@ test('[NEXT_RECIPIENT_DICTATION]: should work with parallel signing flow', async
 
     // Fill in all fields
     for (const field of fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       if (field.type === FieldType.TEXT) {
         await page.locator('#custom-text').fill('TEXT');
@@ -310,7 +310,7 @@ test('[NEXT_RECIPIENT_DICTATION]: should allow assistant to dictate next signer'
 
   // Fill in all fields
   for (const field of fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.SIGNATURE) {
       await signDirectSignaturePad(page);
@@ -446,7 +446,7 @@ test('[NEXT_RECIPIENT_DICTATION]: should skip CC recipient when dictating next s
 
   // Fill in all fields
   for (const field of fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.TEXT) {
       await page.locator('#custom-text').fill('TEXT');
@@ -562,7 +562,7 @@ test('[NEXT_RECIPIENT_DICTATION]: should not offer dictation when CC recipient i
 
     // Fill in all fields
     for (const field of fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       if (field.type === FieldType.TEXT) {
         await page.locator('#custom-text').fill('TEXT');

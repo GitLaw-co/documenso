@@ -4,7 +4,7 @@ import { seedUser } from '@documenso/prisma/seed/users';
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { DocumentSigningOrder, DocumentStatus, FieldType } from '@prisma/client';
-
+import { insertFieldUnlessFilled } from '../fixtures/gitlaw-signing';
 import { signSignaturePad } from '../fixtures/signature';
 
 type SeededRecipient = Awaited<ReturnType<typeof seedPendingDocumentWithFullFields>>['recipients'][number];
@@ -18,7 +18,7 @@ const completeSigning = async (page: Page, recipient: SeededRecipient) => {
   await signSignaturePad(page);
 
   for (const field of recipient.fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.TEXT) {
       await page.locator('#custom-text').fill('TEXT');
