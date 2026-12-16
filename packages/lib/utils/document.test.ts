@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveSigningPageSender } from './document';
+import { extractDerivedDocumentMeta, resolveSigningPageSender } from './document';
 
 const serviceAccount = { name: 'GitLaw', email: 'service@gitlaw.co' };
 const serviceTeam = { name: 'GitLaw', teamEmail: { email: 'team@gitlaw.co' } };
@@ -52,5 +52,28 @@ describe('resolveSigningPageSender', () => {
       email: '(service@gitlaw.co)',
       showOnBehalfOf: false,
     });
+  });
+});
+
+describe('extractDerivedDocumentMeta', () => {
+  const settings = { documentLanguage: 'en', documentDateFormat: 'yyyy-MM-dd' } as Parameters<
+    typeof extractDerivedDocumentMeta
+  >[0];
+
+  it('keeps the organisation back-law sent the document for', () => {
+    const meta = extractDerivedDocumentMeta(settings, {
+      externalOrganisationName: 'Acme',
+      externalOrganisationLogoUrl: 'https://git.example.com/avatars/acme',
+    });
+
+    expect(meta.externalOrganisationName).toBe('Acme');
+    expect(meta.externalOrganisationLogoUrl).toBe('https://git.example.com/avatars/acme');
+  });
+
+  it('stores no organisation when none was sent', () => {
+    const meta = extractDerivedDocumentMeta(settings, {});
+
+    expect(meta.externalOrganisationName).toBeNull();
+    expect(meta.externalOrganisationLogoUrl).toBeNull();
   });
 });

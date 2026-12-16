@@ -174,6 +174,8 @@ function makeEnvelope() {
       emailId: null,
       externalOwnerName: null,
       externalOwnerEmail: null,
+      externalOrganisationName: null,
+      externalOrganisationLogoUrl: null,
       envelopeExpirationPeriod: null,
     },
   };
