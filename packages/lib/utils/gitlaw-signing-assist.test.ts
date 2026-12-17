@@ -2,7 +2,12 @@ import { type Field, FieldType } from '@prisma/client';
 import { DateTime } from 'luxon';
 import { describe, expect, it } from 'vitest';
 
-import { getGitlawKnownValues, getGitlawPendingFields, prefillGitlawDateFields } from './gitlaw-signing-assist';
+import {
+  getGitlawKnownValues,
+  getGitlawPendingFields,
+  getGitlawSignatureFieldToPlace,
+  prefillGitlawDateFields,
+} from './gitlaw-signing-assist';
 
 const SIGNER = 7;
 const OTHER_SIGNER = 8;
@@ -105,5 +110,29 @@ describe('getGitlawPendingFields', () => {
     ];
 
     expect(getGitlawPendingFields(fields, SIGNER).map(({ id }) => id)).toEqual([first.id, later.id]);
+  });
+});
+
+describe('getGitlawSignatureFieldToPlace', () => {
+  it("returns the signer's first empty signature field while none is signed", () => {
+    const later = field(FieldType.SIGNATURE, { page: 2 });
+    const first = field(FieldType.SIGNATURE, { page: 1 });
+
+    const fields = [later, field(FieldType.INITIALS), first, field(FieldType.SIGNATURE, { recipientId: OTHER_SIGNER })];
+
+    expect(getGitlawSignatureFieldToPlace(fields, SIGNER)?.id).toBe(first.id);
+  });
+
+  it('returns nothing once the signer has a signed signature field', () => {
+    const fields = [field(FieldType.SIGNATURE, { inserted: true }), field(FieldType.SIGNATURE, { page: 2 })];
+
+    expect(getGitlawSignatureFieldToPlace(fields, SIGNER)).toBeUndefined();
+  });
+
+  it("ignores another signer's signed signature field", () => {
+    const mine = field(FieldType.SIGNATURE);
+    const fields = [field(FieldType.SIGNATURE, { recipientId: OTHER_SIGNER, inserted: true }), mine];
+
+    expect(getGitlawSignatureFieldToPlace(fields, SIGNER)?.id).toBe(mine.id);
   });
 });

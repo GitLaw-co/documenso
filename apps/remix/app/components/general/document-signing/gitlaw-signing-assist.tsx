@@ -1,7 +1,10 @@
 import { PDF_VIEWER_CONTENT_SELECTOR } from '@documenso/lib/constants/pdf-viewer';
 import { DO_NOT_INVALIDATE_QUERY_ON_MUTATION } from '@documenso/lib/constants/trpc';
-import { getGitlawKnownValues, getGitlawPendingFields } from '@documenso/lib/utils/gitlaw-signing-assist';
-import { isSignatureFieldType } from '@documenso/prisma/guards/is-signature-field';
+import {
+  getGitlawKnownValues,
+  getGitlawPendingFields,
+  getGitlawSignatureFieldToPlace,
+} from '@documenso/lib/utils/gitlaw-signing-assist';
 import { trpc } from '@documenso/trpc/react';
 import type { Field } from '@prisma/client';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
@@ -71,6 +74,7 @@ export const GitlawSigningAssistProvider = ({
 
   const previousFilledByHandCount = useRef(filledByHandCount);
   const shouldStayOnAppliedSignature = useRef(false);
+  const isPlacingSignature = useRef(false);
 
   useEffect(() => {
     const hasFilledAnother = filledByHandCount > previousFilledByHandCount.current;
@@ -90,12 +94,13 @@ export const GitlawSigningAssistProvider = ({
   }, [filledByHandCount]);
 
   const applyAddedSignature = (signature: string) => {
-    const signatureField = pendingFields.find((field) => isSignatureFieldType(field.type));
+    const signatureField = getGitlawSignatureFieldToPlace(fields, recipientId);
 
-    if (!signature || !signatureField) {
+    if (!signature || !signatureField || isPlacingSignature.current) {
       return;
     }
 
+    isPlacingSignature.current = true;
     setSignatureAddedCount((count) => count + 1);
     scrollToField(signatureField);
     shouldStayOnAppliedSignature.current = true;
@@ -109,6 +114,9 @@ export const GitlawSigningAssistProvider = ({
       .then(async () => revalidate())
       .catch(() => {
         shouldStayOnAppliedSignature.current = false;
+      })
+      .finally(() => {
+        isPlacingSignature.current = false;
       });
   };
 

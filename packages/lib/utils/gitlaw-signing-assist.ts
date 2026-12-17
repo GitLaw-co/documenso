@@ -1,3 +1,4 @@
+import { isSignatureFieldType } from '@documenso/prisma/guards/is-signature-field';
 import { type Field, FieldType } from '@prisma/client';
 import { DateTime } from 'luxon';
 
@@ -69,4 +70,17 @@ export const getGitlawPendingFields = (fields: Field[], recipientId: number): Fi
         field.recipientId === recipientId && field.type !== FieldType.DATE && isFieldUnsignedAndRequired(field),
     ),
   );
+};
+
+/** Only while the recipient has no signed signature field: a changed signature must not sign a second field. */
+export const getGitlawSignatureFieldToPlace = (fields: Field[], recipientId: number): Field | undefined => {
+  const hasSignedSignatureField = fields.some(
+    (field) => field.recipientId === recipientId && isSignatureFieldType(field.type) && field.inserted,
+  );
+
+  if (hasSignedSignatureField) {
+    return undefined;
+  }
+
+  return getGitlawPendingFields(fields, recipientId).find((field) => isSignatureFieldType(field.type));
 };

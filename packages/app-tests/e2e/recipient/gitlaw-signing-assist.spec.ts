@@ -62,3 +62,29 @@ test('[GITLAW_SIGNING_ASSIST]: fills what is known, places an added signature, s
 
   expect(untouchedFields.map((field) => field.inserted)).toEqual(otherSignerFields.map(() => false));
 });
+
+test('[GITLAW_SIGNING_ASSIST]: a signature changed in the panel signs no further field', async ({ page }) => {
+  const { user, team } = await seedUser();
+  const { user: signer } = await seedUser();
+
+  const { recipients } = await seedPendingDocumentWithFullFields({
+    owner: user,
+    teamId: team.id,
+    recipients: [signer],
+    fields: [FieldType.SIGNATURE, FieldType.SIGNATURE],
+  });
+
+  const [{ token, fields }] = recipients;
+  const [firstSignature, secondSignature] = fields;
+
+  await page.goto(`/sign/${token}`);
+  await expect(page.getByRole('heading', { name: 'Sign Document' })).toBeVisible();
+
+  await signSignaturePad(page);
+  await expect(page.locator(`#field-${firstSignature.id}`)).toHaveAttribute('data-inserted', 'true');
+
+  await signSignaturePad(page);
+  await page.waitForLoadState('networkidle');
+
+  await expect(page.locator(`#field-${secondSignature.id}`)).toHaveAttribute('data-inserted', 'false');
+});
