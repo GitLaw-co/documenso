@@ -50,6 +50,7 @@ import { useRequiredDocumentSigningAuthContext } from './document-signing-auth-p
 import { DocumentSigningCompleteDialog } from './document-signing-complete-dialog';
 import { DocumentSigningRecipientProvider } from './document-signing-recipient-provider';
 import { useSaveGitlawSignatureIfChosen } from './gitlaw-saved-signature';
+import { useCloseGitlawPanelOnSignatureAdded } from './gitlaw-signing-assist';
 
 type DocumentSigningBranding = {
   brandingEnabled: boolean;
@@ -95,6 +96,8 @@ export const DocumentSigningPageViewV1 = ({
   const [selectedSignerId, setSelectedSignerId] = useState<number | null>(allRecipients?.[0]?.id);
   const [isExpanded, setIsExpanded] = useState(false);
 
+  useCloseGitlawPanelOnSignatureAdded(() => setIsExpanded(false));
+
   const {
     mutateAsync: completeDocumentWithToken,
     isPending,
@@ -110,6 +113,7 @@ export const DocumentSigningPageViewV1 = ({
 
   const fieldsValidated = () => {
     validateFieldsInserted(fieldsRequiringValidation);
+    setIsExpanded(false);
   };
 
   const completeDocument = async (options: {

@@ -3,7 +3,7 @@ import { seedPendingDocumentWithFullFields } from '@documenso/prisma/seed/docume
 import { seedUser } from '@documenso/prisma/seed/users';
 import { expect, test } from '@playwright/test';
 import { DocumentSigningOrder, FieldType, RecipientRole, SigningStatus } from '@prisma/client';
-
+import { insertFieldUnlessFilled } from '../fixtures/gitlaw-signing';
 import { signDirectSignaturePad } from '../fixtures/signature';
 
 /**
@@ -63,7 +63,7 @@ test('[NEXT_RECIPIENT_DICTATION]: assistant with an unsigned group peer is not o
 
   // Fill in the assistant's own fields.
   for (const field of assistantRecipient.fields) {
-    await page.locator(`#field-${field.id}`).getByRole('button').click();
+    await insertFieldUnlessFilled(page, field.id);
 
     if (field.type === FieldType.SIGNATURE) {
       await signDirectSignaturePad(page);

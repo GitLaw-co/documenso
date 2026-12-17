@@ -26,6 +26,7 @@ import { AssistantConfirmationDialog, type NextSigner } from '../../dialogs/assi
 import { DocumentSigningCompleteDialog } from './document-signing-complete-dialog';
 import { useRequiredDocumentSigningContext } from './document-signing-provider';
 import { GitlawSaveSignatureCheckbox } from './gitlaw-saved-signature';
+import { useApplyAddedGitlawSignature } from './gitlaw-signing-assist';
 
 export type DocumentSigningFormProps = {
   document: DocumentAndSender;
@@ -66,6 +67,8 @@ export const DocumentSigningForm = ({
   const assistantSignersId = useId();
 
   const { fullName, signature, setFullName, setSignature } = useRequiredDocumentSigningContext();
+
+  const applyAddedGitlawSignature = useApplyAddedGitlawSignature();
 
   const [validateUninsertedFields, setValidateUninsertedFields] = useState(false);
   const [isConfirmationDialogOpen, setIsConfirmationDialogOpen] = useState(false);
@@ -263,7 +266,10 @@ export const DocumentSigningForm = ({
                         disabled={isSubmitting}
                         fullName={fullName}
                         value={signature ?? ''}
-                        onChange={(v) => setSignature(v ?? '')}
+                        onChange={(v) => {
+                          setSignature(v ?? '');
+                          applyAddedGitlawSignature(v ?? '');
+                        }}
                         typedSignatureEnabled={document.documentMeta?.typedSignatureEnabled}
                         uploadSignatureEnabled={document.documentMeta?.uploadSignatureEnabled}
                         drawSignatureEnabled={document.documentMeta?.drawSignatureEnabled}

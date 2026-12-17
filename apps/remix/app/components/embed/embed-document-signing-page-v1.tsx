@@ -44,6 +44,10 @@ import {
   GitlawSaveSignatureCheckbox,
   useSaveGitlawSignatureIfChosen,
 } from '../general/document-signing/gitlaw-saved-signature';
+import {
+  useApplyAddedGitlawSignature,
+  useCloseGitlawPanelOnSignatureAdded,
+} from '../general/document-signing/gitlaw-signing-assist';
 import { EmbedClientLoading } from './embed-client-loading';
 import { EmbedDocumentCompleted } from './embed-document-completed';
 import { EmbedDocumentFields } from './embed-document-fields';
@@ -112,6 +116,9 @@ export const EmbedSignDocumentV1ClientPage = ({
   const [_showOtherRecipientsCompletedFields, setShowOtherRecipientsCompletedFields] = useState(false);
 
   const [allowDocumentRejection, setAllowDocumentRejection] = useState(false);
+
+  const applyAddedGitlawSignature = useApplyAddedGitlawSignature();
+  useCloseGitlawPanelOnSignatureAdded(() => setIsExpanded(false));
 
   const selectedSigner = allRecipients.find((r) => r.id === selectedSignerId);
   const isAssistantMode = recipient.role === RecipientRole.ASSISTANT;
@@ -564,6 +571,7 @@ export const EmbedSignDocumentV1ClientPage = ({
                             onChange={(v) => {
                               setSignature(v ?? '');
                               persistSignature(v);
+                              applyAddedGitlawSignature(v ?? '');
                             }}
                             typedSignatureEnabled={metadata?.typedSignatureEnabled}
                             uploadSignatureEnabled={metadata?.uploadSignatureEnabled}
