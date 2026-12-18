@@ -1,4 +1,5 @@
 import { useCurrentEnvelopeRender } from '@documenso/lib/client-only/providers/envelope-render-provider';
+import { GITLAW_HOME_URL } from '@documenso/lib/constants/app';
 import { PDF_VIEWER_ERROR_MESSAGES } from '@documenso/lib/constants/pdf-viewer-i18n';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
 import { cn } from '@documenso/ui/lib/utils';
@@ -286,7 +287,7 @@ export const DocumentSigningPageViewV2 = () => {
 
               {!hidePoweredBy && (
                 <a
-                  href="https://git.law"
+                  href={GITLAW_HOME_URL()}
                   target="_blank"
                   className="fixed right-0 bottom-0 z-40 hidden cursor-pointer items-center gap-1.5 rounded-tl bg-primary px-2.5 py-1 font-medium text-primary-foreground text-xs opacity-60 hover:opacity-100 lg:flex"
                   rel="noopener"
