@@ -1,3 +1,4 @@
+import { GITLAW_HOME_URL } from '@documenso/lib/constants/app';
 import type { EmailBrandingColors } from '@documenso/lib/utils/email-branding-colors';
 import { createContext, useContext } from 'react';
 
@@ -12,17 +13,17 @@ type BrandingContextValue = {
 
 const BrandingContext = createContext<BrandingContextValue | undefined>(undefined);
 
-const defaultBrandingContextValue: BrandingContextValue = {
+const getDefaultBrandingContextValue = (): BrandingContextValue => ({
   brandingEnabled: true,
-  brandingUrl: 'https://git.law',
-  brandingLogo: 'https://git.law/email-logo.png',
+  brandingUrl: GITLAW_HOME_URL(),
+  brandingLogo: `${GITLAW_HOME_URL()}/email-logo.png`,
   brandingCompanyDetails: 'GitLaw',
   brandingHidePoweredBy: true,
-};
+});
 
 export const BrandingProvider = (props: { branding?: BrandingContextValue; children: React.ReactNode }) => {
   return (
-    <BrandingContext.Provider value={props.branding ?? defaultBrandingContextValue}>
+    <BrandingContext.Provider value={props.branding ?? getDefaultBrandingContextValue()}>
       {props.children}
     </BrandingContext.Provider>
   );
