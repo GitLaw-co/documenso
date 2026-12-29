@@ -9,6 +9,7 @@ import { expect, test } from '@playwright/test';
 import { DocumentStatus, FieldType } from '@prisma/client';
 
 import { apiSignin } from '../fixtures/authentication';
+import { insertFieldUnlessFilled } from '../fixtures/gitlaw-signing';
 import { signSignaturePad } from '../fixtures/signature';
 
 test.describe('Signing Certificate Tests', () => {
@@ -50,7 +51,7 @@ test.describe('Signing Certificate Tests', () => {
     await signSignaturePad(page);
 
     for (const field of recipient.fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       await expect(page.locator(`#field-${field.id}`)).toHaveAttribute('data-inserted', 'true');
     }
@@ -159,7 +160,7 @@ test.describe('Signing Certificate Tests', () => {
     await signSignaturePad(page);
 
     for (const field of recipient.fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       await expect(page.locator(`#field-${field.id}`)).toHaveAttribute('data-inserted', 'true');
     }
@@ -263,7 +264,7 @@ test.describe('Signing Certificate Tests', () => {
     await signSignaturePad(page);
 
     for (const field of recipient.fields) {
-      await page.locator(`#field-${field.id}`).getByRole('button').click();
+      await insertFieldUnlessFilled(page, field.id);
 
       await expect(page.locator(`#field-${field.id}`)).toHaveAttribute('data-inserted', 'true');
     }
